@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks - TMS</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="main-content">
+            <nav class="top-nav" id="navbar"></nav>
+            <main class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">Tasks</h1>
+                </div>
+                <!-- Logic handled by JS to show User List or Admin Review List -->
+                <div id="tasks-content" class="fade-in"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Submit Modal (User) -->
+    <div id="submit-modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Submit Task</h3>
+                <button class="close-btn" id="close-submit-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="submit-form">
+                    <input type="hidden" id="submit-task-id">
+                    <div class="form-group">
+                        <label class="form-label">Submission URL / Link</label>
+                        <input type="url" name="submissionUrl" class="form-input" placeholder="https://github.com/..."
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Comments</label>
+                        <textarea name="comments" class="form-textarea" placeholder="Optional comments..."></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancel-submit-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal (Admin) -->
+    <div id="review-modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Review Submission</h3>
+                <button class="close-btn" id="close-review-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="review-form">
+                    <input type="hidden" id="review-submission-id">
+                    <div class="form-group">
+                        <label class="form-label">Task Info</label>
+                        <div id="review-task-info" class="text-sm text-muted mb-2"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Submission Link</label>
+                        <a id="review-link" href="#" target="_blank" class="text-primary hover:underline">Open Link</a>
+                    </div>
+                    <div class="grid grid-2" style="gap:1rem">
+                        <div class="form-group">
+                            <label class="form-label">Score (Max: <span id="max-score">100</span>)</label>
+                            <input type="number" name="score" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="form-select">
+                                <option value="APPROVED">Approve</option>
+                                <option value="REJECTED">Reject (Request Changes)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Feedback</label>
+                        <textarea name="feedback" class="form-textarea" required></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancel-review-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/tasks.js"></script>
+</body>
+
+</html>

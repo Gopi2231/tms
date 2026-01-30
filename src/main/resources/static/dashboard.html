@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TMS</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <!-- Injected by utils.js -->
+        </aside>
+
+        <div class="main-content">
+            <nav class="top-nav" id="navbar">
+                <!-- Injected by utils.js -->
+            </nav>
+
+            <main class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <div id="date-display" class="text-sm text-muted"></div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Stats Row -->
+                    <div class="grid grid-4 mb-4" id="stats-grid">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+
+                    <!-- Main Dashboard Area -->
+                    <div class="grid grid-3" style="column-gap: 1.5rem; row-gap: 1.5rem;">
+                        <!-- Chart Section -->
+                        <div class="card" style="grid-column: span 2;">
+                            <div class="flex-between mb-4">
+                                <h3 class="font-bold">Performance Overview</h3>
+                                <select class="form-select" style="width:auto; padding:0.25rem 0.5rem;">
+                                    <option>This Week</option>
+                                    <option>This Month</option>
+                                </select>
+                            </div>
+                            <div id="chart-container" class="chart-container">
+                                <!-- Chart rendered by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Activity Feed -->
+                        <div class="card">
+                            <h3 class="font-bold mb-4">Recent Activity</h3>
+                            <div id="activity-feed" class="activity-feed">
+                                <p class="text-muted text-sm">Loading activity...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>

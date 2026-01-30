@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TMS</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <div class="login-body">
+        <div class="login-card">
+            <div class="login-title">📚 Training Management</div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="admin@tms.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">Login</button>
+            </form>
+            <div class="text-center mt-4 text-sm text-muted">
+                Need access? Contact Admin
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script type="module">
+        import { api } from './js/api.js';
+        import { auth } from './js/auth.js';
+        import { utils } from './js/utils.js';
+
+        const form = document.getElementById('login-form');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = form.querySelector('button');
+
+            try {
+                btn.disabled = true;
+                btn.textContent = 'Logging in...';
+
+                const res = await api.auth.login({ email, password });
+                auth.setSession(res.data);
+
+                utils.showToast('Login successful!');
+                setTimeout(() => window.location.href = 'dashboard.html', 500);
+            } catch (err) {
+                utils.showToast(err.message, 'error');
+                btn.disabled = false;
+                btn.textContent = 'Login';
+            }
+        });
+
+        // Redirect if already logged in
+        if (auth.isAuthenticated()) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+
+</html>

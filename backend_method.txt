@@ -1,0 +1,14 @@
+﻿    @Transactional
+    public TrainingResponse removeUserFromTraining(String trainingId, String userId) {
+        Training training = trainingRepository.findById(trainingId)
+                .orElseThrow(() -> new CustomException("Training not found", HttpStatus.NOT_FOUND));
+        
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new CustomException("User not found", HttpStatus.NOT_FOUND));
+        
+        training.getAssignees().remove(user);
+        training = trainingRepository.save(training);
+        
+        log.info("User {} removed from training: {}", user.getFullName(), training.getTitle());
+        return TrainingResponse.fromEntity(training);
+    }

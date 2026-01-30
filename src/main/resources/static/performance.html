@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Performance - TMS</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="main-content">
+            <nav class="top-nav" id="navbar"></nav>
+            <main class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">Performance</h1>
+                </div>
+                <div id="performance-content" class="fade-in"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Update Performance Modal (Admin) -->
+    <div id="grade-modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Update Performance</h3>
+                <button class="close-btn" id="close-grade-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="grade-form">
+                    <input type="hidden" id="grade-user-id">
+                    <input type="hidden" id="grade-training-id">
+
+                    <div class="form-group">
+                        <label class="form-label">User</label>
+                        <input type="text" id="grade-user-name" class="form-input" disabled>
+                    </div>
+
+                    <div class="grid grid-2" style="gap:1rem">
+                        <div class="form-group">
+                            <label class="form-label">Technical Score (/10)</label>
+                            <input type="number" name="technicalScore" class="form-input" min="0" max="10" step="0.1"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Soft Skills (/10)</label>
+                            <input type="number" name="softSkillScore" class="form-input" min="0" max="10" step="0.1"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Feedback / Remarks</label>
+                        <textarea name="remarks" class="form-textarea" placeholder="Optional remarks..."></textarea>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancel-grade-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Grades</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/performance.js"></script>
+</body>
+
+</html>

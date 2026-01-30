@@ -99,7 +99,7 @@ function setupModal() {
             role: form.role.value,
             phone: form.phone.value || null,
             department: form.department.value || null,
-            password: 'password123' // Default
+            password: form.password.value
         };
 
         try {

@@ -37,13 +37,7 @@ export function renderLayout(activePage) {
         navbar.innerHTML = `
             <div class="page-title">${activePage.charAt(0).toUpperCase() + activePage.slice(1)}</div>
             <div class="user-menu">
-                <div class="notification-bell" id="notif-bell">
-                    🔔 <span class="bell-badge" id="notif-badge"></span>
-                    <div class="notif-dropdown" id="notif-dropdown">
-                        <div class="notif-header">Notifications</div>
-                        <div id="notif-list"></div>
-                    </div>
-                </div>
+
                 <div class="user-info">
                     <span class="user-name">${user.fullName}</span>
                     <span class="user-role">${user.role === 'ROLE_ADMIN' ? 'Administrator' : 'Trainee'}</span>
@@ -66,7 +60,6 @@ export function renderLayout(activePage) {
             { id: 'trainings', label: 'Trainings', icon: '📚' },
             { id: 'tasks', label: 'Tasks', icon: '📝' },
             { id: 'attendance', label: 'Attendance', icon: '📅' },
-            { id: 'performance', label: 'Performance', icon: '📊' },
             { id: 'reports', label: 'Reports', icon: '📈' },
             { id: 'notifications', label: 'Notifications', icon: '🔔' },
             { id: 'profile', label: 'Profile', icon: '👤' }
@@ -75,7 +68,6 @@ export function renderLayout(activePage) {
             { id: 'trainings', label: 'My Trainings', icon: '📚' },
             { id: 'tasks', label: 'Tasks', icon: '📝' },
             { id: 'attendance', label: 'Attendance', icon: '📅' },
-            { id: 'performance', label: 'Performance', icon: '📊' },
             { id: 'notifications', label: 'Notifications', icon: '🔔' },
             { id: 'profile', label: 'Profile', icon: '👤' }
         ];

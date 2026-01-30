@@ -118,6 +118,18 @@ public class UserService {
         attendance = attendanceRepository.save(attendance);
         log.info("Attendance marked for user {} in training {}", user.getEmail(), training.getTitle());
 
+        // Notify Trainer
+        if (training.getTrainer() != null && !training.getTrainer().getId().equals(user.getId())) {
+            Notification notification = Notification.builder()
+                    .user(training.getTrainer())
+                    .title("New Attendance")
+                    .message(user.getFullName() + " marked attendance for " + training.getTitle())
+                    .training(training)
+                    .isRead(false)
+                    .build();
+            notificationRepository.save(notification);
+        }
+
         return AttendanceResponse.fromEntity(attendance);
     }
 
@@ -171,6 +183,18 @@ public class UserService {
         submission = submissionRepository.save(submission);
         log.info("Task submitted by user {} for task {}", user.getEmail(), task.getTitle());
 
+        // Notify Trainer
+        if (task.getTraining().getTrainer() != null && !task.getTraining().getTrainer().getId().equals(user.getId())) {
+            Notification notification = Notification.builder()
+                    .user(task.getTraining().getTrainer())
+                    .title("New Task Submission")
+                    .message(user.getFullName() + " submitted task: " + task.getTitle())
+                    .training(task.getTraining())
+                    .isRead(false)
+                    .build();
+            notificationRepository.save(notification);
+        }
+
         return TaskSubmissionResponse.fromEntity(submission);
     }
 
@@ -190,7 +214,7 @@ public class UserService {
 
     public List<NotificationResponse> getNotifications(String userId) {
         User user = getUser(userId);
-        return notificationRepository.findByUserOrderByCreatedAtDesc(user).stream()
+        return notificationRepository.findTop10ByUserOrderByCreatedAtDesc(user).stream()
                 .map(NotificationResponse::fromEntity)
                 .toList();
     }

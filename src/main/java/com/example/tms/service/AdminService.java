@@ -74,7 +74,9 @@ public class AdminService {
 
         User user = User.builder()
                 .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
+                .password(passwordEncoder.encode(
+                        request.getPassword() != null && !request.getPassword().isEmpty() ? request.getPassword()
+                                : "Welcome@123"))
                 .fullName(request.getFullName())
                 .role(request.getRole())
                 .phone(request.getPhone())
@@ -174,6 +176,17 @@ public class AdminService {
         training = trainingRepository.save(training);
         log.info("Training created: {}", training.getTitle());
 
+        // Notify assignees
+        if (training.getAssignees() != null) {
+            for (User assignee : training.getAssignees()) {
+                notificationService.sendNotification(
+                        assignee,
+                        "Training Assigned",
+                        "You have been assigned to: " + training.getTitle(),
+                        training);
+            }
+        }
+
         return TrainingResponse.fromEntity(training);
     }
 
@@ -204,6 +217,19 @@ public class AdminService {
         }
         if (request.getAssigneeIds() != null) {
             List<User> assignees = userRepository.findByIdIn(request.getAssigneeIds());
+            // Logic to find new assignees only?
+            // Or just notify everyone? A bit spammy if already assigned.
+            // Let's filter: verify who wasn't in the set before.
+            Set<User> currentAssignees = training.getAssignees();
+            for (User user : assignees) {
+                if (!currentAssignees.contains(user)) {
+                    notificationService.sendNotification(
+                            user,
+                            "Training Assigned",
+                            "You have been assigned to: " + training.getTitle(),
+                            training);
+                }
+            }
             training.setAssignees(new HashSet<>(assignees));
         }
 
@@ -339,6 +365,18 @@ public class AdminService {
     }
 
     // ============ Tasks ============
+
+    public List<TaskResponse> getAllTasks() {
+        return taskRepository.findAll().stream()
+                .map(TaskResponse::fromEntity)
+                .toList();
+    }
+
+    public List<TaskSubmissionResponse> getAllSubmissions() {
+        return submissionRepository.findAll().stream()
+                .map(TaskSubmissionResponse::fromEntity)
+                .toList();
+    }
 
     @Transactional
     public TaskResponse createTask(TaskRequest request, String adminId) {

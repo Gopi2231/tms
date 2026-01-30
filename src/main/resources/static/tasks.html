@@ -42,8 +42,50 @@
                         <textarea name="comments" class="form-textarea" placeholder="Optional comments..."></textarea>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline" id="cancel-submit-btn">Cancel</button>
+                        <button type="button" class="btn btn-outline" id="close-submit-modal-btn">Cancel</button>
                         <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Task Modal (Admin) -->
+    <div id="create-task-modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Task</h3>
+                <button class="close-btn" id="close-create-task-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="create-task-form">
+                    <div class="form-group">
+                        <label class="form-label">Select Training</label>
+                        <select name="trainingId" id="create-task-training" class="form-input" required>
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input type="text" name="title" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-textarea" required></textarea>
+                    </div>
+                    <div class="grid grid-2" style="gap:1rem">
+                        <div class="form-group">
+                            <label class="form-label">Deadline</label>
+                            <input type="date" name="deadline" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Max Score</label>
+                            <input type="number" name="maxScore" class="form-input" value="100" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancel-create-task-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Task</button>
                     </div>
                 </form>
             </div>

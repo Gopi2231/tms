@@ -14,6 +14,8 @@ import java.util.List;
 @Repository
 public interface NotificationRepository extends JpaRepository<Notification, String> {
 
+    List<Notification> findTop10ByUserOrderByCreatedAtDesc(User user);
+
     List<Notification> findByUserOrderByCreatedAtDesc(User user);
 
     List<Notification> findByUserAndIsReadFalseOrderByCreatedAtDesc(User user);

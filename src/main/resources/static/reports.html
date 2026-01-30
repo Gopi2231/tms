@@ -5,6 +5,40 @@
     <meta charset="UTF-8">
     <title>Reports - TMS</title>
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/tabs.css">
+    <style>
+        .stat-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4F46E5;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            height: 300px;
+            background: #fafafa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+        }
+    </style>
 </head>
 
 <body>
@@ -14,16 +48,113 @@
             <nav class="top-nav" id="navbar"></nav>
             <main class="page-content">
                 <div class="page-header">
-                    <h1 class="page-title">Reports</h1>
+                    <h1 class="page-title">Reports & Analytics</h1>
                 </div>
-                <div id="content-area">
-                    <p class="text-muted">Select a report to generate.</p>
-                    <button class="btn btn-primary" onclick="alert('Export functionality pending')">Export Attendance
-                        Report</button>
+
+                <div class="tabs-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="user-reports">👤 User Reports</button>
+                        <button class="tab-btn" data-tab="training-reports">📚 Training Reports</button>
+                    </div>
+
+                    <div class="tabs-content">
+                        <!-- User Reports Tab -->
+                        <div class="tab-pane active" id="tab-user-reports">
+                            <div class="card p-4 mb-6">
+                                <label class="font-bold text-sm mb-2 block">Select User to View Report</label>
+                                <select id="user-report-select" class="form-input" style="max-width: 400px;">
+                                    <option value="">-- Choose a User --</option>
+                                </select>
+                            </div>
+
+                            <div id="user-report-content" style="display:none;">
+                                <!-- User Stats Summary -->
+                                <div class="grid grid-3 gap-4 mb-6">
+                                    <div class="stat-card">
+                                        <div class="stat-label">Attendance Rate</div>
+                                        <div class="stat-value" id="user-attendance-rate">0%</div>
+                                        <div class="text-xs text-muted mt-1" id="user-attendance-detail">Present: 0 |
+                                            Absent: 0</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-label">Tasks Completed</div>
+                                        <div class="stat-value" id="user-tasks-completed">0</div>
+                                        <div class="text-xs text-muted mt-1" id="user-tasks-total">Out of 0 assigned
+                                        </div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-label">Avg. Task Score</div>
+                                        <div class="stat-value" id="user-avg-score">0</div>
+                                        <div class="text-xs text-muted mt-1">Based on graded tasks</div>
+                                    </div>
+                                </div>
+
+                                <!-- Detailed Sections -->
+                                <div class="grid grid-2 gap-6">
+                                    <div>
+                                        <h3 class="font-bold text-lg mb-3">📅 Recent Attendance</h3>
+                                        <div id="user-recent-attendance" class="card bg-white p-0 overflow-hidden">
+                                            <!-- List populated by JS -->
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg mb-3">📝 Task Submissions</h3>
+                                        <div id="user-task-submissions" class="card bg-white p-0 overflow-hidden">
+                                            <!-- List populated by JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Training Reports Tab -->
+                        <div class="tab-pane" id="tab-training-reports">
+                            <div class="card p-4 mb-6">
+                                <label class="font-bold text-sm mb-2 block">Select Training Program</label>
+                                <select id="training-report-select" class="form-input" style="max-width: 400px;">
+                                    <option value="">-- Choose a Training --</option>
+                                </select>
+                            </div>
+
+                            <div id="training-report-content" style="display:none;">
+                                <div class="grid grid-3 gap-4 mb-6">
+                                    <div class="stat-card">
+                                        <div class="stat-label">Participants</div>
+                                        <div class="stat-value" id="training-participant-count">0</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-label">Start Date</div>
+                                        <div class="stat-value text-lg" id="training-start-date">-</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-label">Completion Status</div>
+                                        <div class="stat-value text-lg" id="training-status">-</div>
+                                    </div>
+                                </div>
+
+                                <h3 class="font-bold text-lg mb-3">👥 Participant Progress</h3>
+                                <div class="table-container">
+                                    <table class="table" id="training-participants-table">
+                                        <thead>
+                                            <tr>
+                                                <th>User</th>
+                                                <th>Attendance %</th>
+                                                <th>Task Completion</th>
+                                                <th>Avg Score</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
             </main>
         </div>
     </div>
+
     <script type="module" src="js/reports.js"></script>
 </body>
 

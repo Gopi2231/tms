@@ -194,6 +194,20 @@ public class AdminController {
 
     // ============ Tasks ============
 
+    @Operation(summary = "Get All Tasks", description = "Get list of all tasks")
+    @GetMapping("/tasks/all")
+    public ResponseEntity<ApiResponse<List<TaskResponse>>> getAllTasks() {
+        List<TaskResponse> tasks = adminService.getAllTasks();
+        return ResponseEntity.ok(ApiResponse.success(tasks));
+    }
+
+    @Operation(summary = "Get All Submissions", description = "Get list of all task submissions (all statuses)")
+    @GetMapping("/submissions")
+    public ResponseEntity<ApiResponse<List<TaskSubmissionResponse>>> getAllSubmissions() {
+        List<TaskSubmissionResponse> submissions = adminService.getAllSubmissions();
+        return ResponseEntity.ok(ApiResponse.success(submissions));
+    }
+
     @Operation(summary = "Create Task", description = "Create a new task for a training")
     @PostMapping("/tasks")
     public ResponseEntity<ApiResponse<TaskResponse>> createTask(

@@ -107,6 +107,7 @@ function renderAdminTable(trainings) {
                             <td><span class="badge ${badgeClass}">${t.status}</span></td>
                             <td>
                                 <div class="actions-cell">
+                                    <button class="btn btn-sm btn-outline view-btn" data-id="${t.id}" title="View Details">👁️ View</button>
                                     <button class="btn btn-sm btn-outline docs-btn" data-id="${t.id}" title="Manage Documents">📂 Docs</button>
                                     <button class="btn btn-sm btn-outline task-btn" data-id="${t.id}" title="Manage Tasks">📋 Tasks</button>
                                     <button class="btn btn-sm btn-primary edit-btn" data-id="${t.id}" title="Edit Training">✏️ Edit</button>
@@ -133,37 +134,61 @@ function renderAdminTable(trainings) {
 }
 
 function renderUserCards(trainings) {
-    const list = document.getElementById('trainings-list');
-    list.className = 'grid grid-3';
-    list.innerHTML = '';
+    // RENAME to renderUserTable internally or just swap logic
+    const container = document.getElementById('trainings-list');
+
+    // Switch grid class to generic or removed
+    container.className = '';
 
     if (!trainings.length) {
-        list.innerHTML = `<div class="card text-center text-muted p-5 col-span-3">No assigned trainings.</div>`;
+        container.innerHTML = `<div class="card text-center text-muted p-5">No assigned trainings.</div>`;
         return;
     }
 
-    trainings.forEach(t => {
-        const card = document.createElement('div');
-        card.className = 'card h-full flex flex-col';
-
+    container.innerHTML = `
+        <div class="table-container fade-in">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th width="30%">Title</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th width="15%">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${trainings.map(t => {
         let badgeClass = 'badge-primary';
         if (t.status === 'COMPLETED') badgeClass = 'badge-success';
         if (t.status === 'IN_PROGRESS') badgeClass = 'badge-warning';
+        if (t.status === 'CANCELLED') badgeClass = 'badge-danger';
 
-        card.innerHTML = `
-            <div class="flex-between align-start mb-3">
-                <span class="badge ${badgeClass}">${t.status}</span>
-                <span class="text-xs text-muted">${utils.formatDate(t.startDate)}</span>
-            </div>
-            <h3 class="font-bold text-lg mb-2 line-clamp-1">${t.title}</h3>
-            <p class="text-muted text-sm mb-4 line-clamp-2 flex-1">${t.description || 'No description'}</p>
-            
-            <div class="border-top pt-3 mt-auto">
-                <button class="btn btn-outline btn-sm w-full view-btn">View & Download</button>
-            </div>
-        `;
-        list.appendChild(card);
-        card.querySelector('.view-btn').onclick = () => openViewModal(t);
+        return `
+                        <tr>
+                            <td>
+                                <div class="font-bold text-main">${t.title}</div>
+                                <div class="text-xs text-muted">${t.description ? t.description.substring(0, 50) + '...' : ''}</div>
+                            </td>
+                            <td><div class="text-sm">${utils.formatDate(t.startDate)}</div></td>
+                            <td><div class="text-sm">${utils.formatDate(t.endDate)}</div></td>
+                            <td><span class="badge ${badgeClass}">${t.status}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline view-btn" data-id="${t.id}">👁️ View Details</button>
+                            </td>
+                        </tr>
+                        `;
+    }).join('')}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    // Attach Events
+    const rows = container.querySelectorAll('tbody tr');
+    trainings.forEach((t, i) => {
+        const row = rows[i];
+        row.querySelector('.view-btn').onclick = () => openViewModal(t);
     });
 }
 
@@ -749,6 +774,8 @@ async function deleteMaterial(materialId) {
 
 // --- Tasks Management Modal ---
 
+// --- Tasks Management Modal ---
+
 async function openTasksManageModal(training) {
     closeAllModals();
     const content = document.getElementById('tasks-manage-content');
@@ -765,7 +792,7 @@ async function openTasksManageModal(training) {
 
         content.innerHTML = `
             <div class="mb-4">
-                <button class="btn btn-primary w-full" onclick="showAddTaskForm()">+ Add New Task</button>
+                <button id="btn-show-add-task" class="btn btn-primary w-full">+ Add New Task</button>
             </div>
             <div id="add-task-form" style="display:none;" class="mb-4 p-4 border rounded bg-gray-50">
                 <h5 class="font-bold mb-3">Create New Task</h5>
@@ -779,7 +806,7 @@ async function openTasksManageModal(training) {
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <button type="button" class="btn btn-outline" onclick="hideAddTaskForm()">Cancel</button>
+                        <button type="button" id="btn-cancel-add-task" class="btn btn-outline">Cancel</button>
                         <button type="submit" class="btn btn-primary">Create Task</button>
                     </div>
                 </form>
@@ -793,7 +820,7 @@ async function openTasksManageModal(training) {
                                     <div class="font-medium">${task.title}</div>
                                     <div class="flex gap-2">
                                         <span class="badge ${task.status === 'ACTIVE' ? 'badge-success' : 'badge-gray'}">${task.status}</span>
-                                        <button class="btn btn-sm btn-danger" onclick="deleteTask('${task.id}')">🗑️ Delete</button>
+                                        <button class="btn btn-sm btn-danger delete-task-btn" data-id="${task.id}">🗑️ Delete</button>
                                     </div>
                                 </div>
                                 <div class="text-sm text-muted mb-1">${task.description}</div>
@@ -805,7 +832,16 @@ async function openTasksManageModal(training) {
             </div>
         `;
 
-        // Setup quick task form handler
+        // Event Listeners for Form Toggle
+        document.getElementById('btn-show-add-task').onclick = () => {
+            document.getElementById('add-task-form').style.display = 'block';
+        };
+        document.getElementById('btn-cancel-add-task').onclick = () => {
+            document.getElementById('add-task-form').style.display = 'none';
+            document.getElementById('quick-task-form').reset();
+        };
+
+        // Event Listener for Create Task
         document.getElementById('quick-task-form').onsubmit = async (e) => {
             e.preventDefault();
             const form = e.target;
@@ -820,38 +856,32 @@ async function openTasksManageModal(training) {
                     maxScore: parseInt(form.maxScore.value)
                 });
                 utils.showToast('Task created successfully');
-                // Reload modal
-                openTasksManageModal(training);
+                openTasksManageModal(training); // Reload
             } catch (err) {
                 utils.showToast(err.message, 'error');
             }
         };
+
+        // Event Listeners for Delete Buttons
+        content.querySelectorAll('.delete-task-btn').forEach(btn => {
+            btn.onclick = async () => {
+                const taskId = btn.dataset.id;
+                if (!confirm('Are you sure you want to delete this task?')) return;
+
+                try {
+                    await api.admin.deleteTask(taskId);
+                    utils.showToast('Task deleted successfully');
+                    // Reload
+                    const tRes = await api.admin.training(training.id);
+                    openTasksManageModal(tRes.data);
+                } catch (e) {
+                    utils.showToast(e.message, 'error');
+                }
+            };
+        });
+
     } catch (e) {
         content.innerHTML = `<div class="text-danger">Failed to load tasks: ${e.message}</div>`;
-    }
-}
-
-function showAddTaskForm() {
-    document.getElementById('add-task-form').style.display = 'block';
-}
-
-function hideAddTaskForm() {
-    document.getElementById('add-task-form').style.display = 'none';
-    document.getElementById('quick-task-form').reset();
-}
-
-async function deleteTask(taskId) {
-    if (!confirm('Are you sure you want to delete this task?')) return;
-
-    try {
-        await api.admin.deleteTask(taskId);
-        utils.showToast('Task deleted successfully');
-        // Reload current modal
-        const trainingId = document.getElementById('tasks-manage-training-id').value;
-        const trainingRes = await api.admin.training(trainingId);
-        openTasksManageModal(trainingRes.data);
-    } catch (e) {
-        utils.showToast(e.message, 'error');
     }
 }
 

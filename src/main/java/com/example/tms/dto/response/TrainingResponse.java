@@ -25,6 +25,7 @@ public class TrainingResponse {
     private TrainingStatus status;
     private UserResponse trainer;
     private List<UserResponse> assignees;
+    private List<TaskResponse> tasks;
     private Integer materialCount;
     private Integer taskCount;
     private LocalDateTime createdAt;
@@ -41,6 +42,9 @@ public class TrainingResponse {
                 .trainer(training.getTrainer() != null ? UserResponse.fromEntity(training.getTrainer()) : null)
                 .assignees(training.getAssignees() != null ? training.getAssignees().stream()
                         .map(UserResponse::fromEntity)
+                        .toList() : null)
+                .tasks(training.getTasks() != null ? training.getTasks().stream()
+                        .map(TaskResponse::fromEntity)
                         .toList() : null)
                 .materialCount(training.getMaterials() != null ? training.getMaterials().size() : 0)
                 .taskCount(training.getTasks() != null ? training.getTasks().size() : 0)

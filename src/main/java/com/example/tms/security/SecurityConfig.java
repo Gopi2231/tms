@@ -42,15 +42,18 @@ public class SecurityConfig {
                         .permitAll()
                         // Static resources
                         .requestMatchers("/", "/index.html", "/login.html", "/*.html", "/css/**", "/js/**",
-                                "/images/**")
+                                "/images/**", "/uploads/**")
                         .permitAll()
                         .requestMatchers("/error").permitAll()
 
                         // Auth endpoints that require authentication (change-password)
                         .requestMatchers("/auth/change-password").authenticated()
 
+                        // Shared endpoints for all authenticated users
+                        .requestMatchers("/user/notifications/**", "/user/profile").authenticated()
+
                         // Role-based endpoints - strict separation
-                        // USER can ONLY access /user/** endpoints
+                        // USER can ONLY access /user/** endpoints (except above)
                         .requestMatchers("/user/**").hasAuthority("ROLE_USER")
 
                         // ADMIN can ONLY access /admin/** endpoints

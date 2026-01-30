@@ -26,7 +26,7 @@ const api = {
 
     // Auth
     auth: {
-        login: (email, password) => api.post('/auth/login', { email, password }),
+        login: (data) => api.post('/auth/login', data),
         profile: () => api.get('/auth/profile'),
         changePassword: (data) => api.post('/auth/password/change', data),
         forgotPassword: (email) => api.post('/auth/password/forgot', { email }),
@@ -63,6 +63,7 @@ const api = {
         updateTraining: (id, data) => api.put(`/admin/trainings/${id}`, data),
         assignUsers: (id, userIds) => api.post(`/admin/trainings/${id}/assign`, userIds),
         getTrainingMaterials: (id) => api.get(`/admin/trainings/${id}/materials`),
+        attendance: (trainingId) => api.get(`/admin/attendance/training/${trainingId}`),
 
         // Materials
         addMaterial: (trainingId, title, file, fileType, description = '') => {
@@ -86,6 +87,9 @@ const api = {
         deleteMaterial: (id) => api.delete(`/admin/materials/${id}`),
 
         // Tasks
+        tasks: () => api.get('/admin/submissions/pending'), // Maintain compatibility
+        getAllTasks: () => api.get('/admin/tasks/all'),
+        getAllSubmissions: () => api.get('/admin/submissions'),
         createTask: (data) => api.post('/admin/tasks', data),
         updateTask: (id, data) => api.put(`/admin/tasks/${id}`, data),
         deleteTask: (id) => api.delete(`/admin/tasks/${id}`),
